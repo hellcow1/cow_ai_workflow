@@ -1,0 +1,32 @@
+name: cow_jira_review_loop_flow
+
+purpose: >
+  Review a change and route it forward or backward based on the verdict.
+
+steps:
+  - id: review_implementation
+    use_case: cow_review_implementation
+
+decision:
+  - when: review_verdict == "pass"
+    next:
+      action: continue
+      step: request_user_test
+
+  - when: review_verdict == "revise_design"
+    next:
+      action: return
+      step: cow_analyze_and_design_issue
+
+  - when: review_verdict == "revise_implementation"
+    next:
+      action: return
+      step: cow_implement_approved_design
+
+  - when: review_verdict == "reject"
+    next:
+      action: stop
+      reason: blocked_by_review
+
+  - id: request_user_test
+    use_case: cow_request_user_test

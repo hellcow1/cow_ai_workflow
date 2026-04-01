@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cow_review_report.output.schema.json",
+  "title": "CowReviewReportOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "summary",
+    "findings",
+    "next_action",
+    "requires_design_revisit",
+    "requires_implementation_fix"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "revise_design",
+        "revise_implementation",
+        "reject",
+        "needs_clarification"
+      ]
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "detail"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "detail": { "type": "string", "minLength": 1 },
+          "severity": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "critical"]
+          },
+          "affected_area": { "type": "string" }
+        }
+      }
+    },
+    "next_action": { "type": "string", "minLength": 1 },
+    "requires_design_revisit": { "type": "boolean" },
+    "requires_implementation_fix": { "type": "boolean" }
+  }
+}

@@ -1,0 +1,19 @@
+name: cow_jira_finalize_flow
+
+purpose: >
+  Safely finalize an approved issue and close it only after remote integration succeeds.
+
+steps:
+  - id: finalize_approved_work
+    use_case: cow_finalize_approved_work
+
+decision:
+  - when: pushed_to_remote == true && issue_transition_allowed == true
+    next:
+      action: complete
+      result: issue_closed
+
+  - when: pushed_to_remote == false
+    next:
+      action: stop
+      reason: remote_push_failed

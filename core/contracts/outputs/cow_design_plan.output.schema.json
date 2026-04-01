@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cow_design_plan.output.schema.json",
+  "title": "CowDesignPlanOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "entry_point",
+    "user_flow",
+    "success_criteria",
+    "affected_areas",
+    "key_decisions",
+    "verification_points",
+    "risks",
+    "unknowns"
+  ],
+  "properties": {
+    "summary": { "type": "string", "minLength": 1 },
+    "entry_point": { "type": "string", "minLength": 1 },
+    "user_flow": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "success_criteria": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "affected_areas": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "key_decisions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "verification_points": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

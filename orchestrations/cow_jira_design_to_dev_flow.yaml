@@ -1,0 +1,52 @@
+name: cow_jira_design_to_dev_flow
+
+purpose: >
+  Move a Jira issue from requirement validation through design and implementation until it is review-ready.
+
+steps:
+  - id: requirement_gate
+    use_case: cow_review_requirement_gate
+
+  - when: gate_verdict == "needs_clarification"
+    next:
+      action: stop
+      reason: clarification_required
+
+  - when: gate_verdict == "needs_user_review"
+    next:
+      action: stop
+      reason: user_review_required
+
+  - when: gate_verdict == "approved_for_design"
+    next:
+      action: continue
+      step: analyze_and_design
+
+  - id: analyze_and_design
+    use_case: cow_analyze_and_design_issue
+
+  - when: requirement_status == "unclear"
+    next:
+      action: stop
+      reason: clarification_required
+
+  - when: design_status == "approved"
+    next:
+      action: continue
+      step: prepare_issue_branch
+
+  - id: prepare_issue_branch
+    use_case: cow_prepare_issue_branch
+
+  - when: branch_ready == true
+    next:
+      action: continue
+      step: implement_approved_design
+
+  - id: implement_approved_design
+    use_case: cow_implement_approved_design
+
+end_conditions:
+  - ready_for_review == true
+  - clarification_required == true
+  - user_review_required == true

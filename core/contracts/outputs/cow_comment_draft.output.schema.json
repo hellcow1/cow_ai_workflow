@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cow_comment_draft.output.schema.json",
+  "title": "CowCommentDraftOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "skill_name",
+    "project_key",
+    "stage",
+    "status",
+    "next_action",
+    "body_sections"
+  ],
+  "properties": {
+    "source": { "type": "string", "minLength": 1 },
+    "skill_name": { "type": "string", "minLength": 1 },
+    "project_key": { "type": "string", "minLength": 1 },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "analysis",
+        "design",
+        "clarification",
+        "user_review",
+        "branch_ready",
+        "implementation",
+        "review_wait",
+        "review_round",
+        "user_test",
+        "closeout_report",
+        "closeout_pending",
+        "design_revisit",
+        "implementation_revise"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["complete", "waiting", "in_progress", "blocked"]
+    },
+    "next_action": { "type": "string", "minLength": 1 },
+    "body_sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "content"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "content": {
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

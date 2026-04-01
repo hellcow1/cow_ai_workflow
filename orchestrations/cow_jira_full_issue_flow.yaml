@@ -1,0 +1,21 @@
+name: cow_jira_full_issue_flow
+
+purpose: >
+  Drive a single Jira issue from requirement validation through final closeout.
+
+phases:
+  - phase: design_to_dev
+    orchestration: cow_jira_design_to_dev_flow
+
+  - phase: review_loop
+    orchestration: cow_jira_review_loop_flow
+
+  - phase: finalize
+    orchestration: cow_jira_finalize_flow
+
+stop_conditions:
+  - clarification_required == true
+  - user_review_required == true
+  - blocked_by_review == true
+  - remote_push_failed == true
+  - issue_closed == true

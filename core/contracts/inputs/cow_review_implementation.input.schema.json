@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cow_review_implementation.input.schema.json",
+  "title": "CowReviewImplementationInput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issue", "design_plan", "code_change", "constraints"],
+  "properties": {
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["issue_key", "project_key", "summary", "description", "status"],
+      "properties": {
+        "issue_key": { "type": "string", "minLength": 1 },
+        "project_key": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "status": { "type": "string", "minLength": 1 }
+      }
+    },
+    "design_plan": {
+      "$ref": "../outputs/cow_design_plan.output.schema.json"
+    },
+    "code_change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["touched_files", "diff_summary", "relevant_context"],
+      "properties": {
+        "touched_files": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "diff_summary": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "relevant_context": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "architecture_constraints": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "review_constraints": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

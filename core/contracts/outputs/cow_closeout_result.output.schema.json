@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cow_closeout_result.output.schema.json",
+  "title": "CowCloseoutResultOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "commit_created",
+    "merged_to_target",
+    "pushed_to_remote",
+    "completion_comment_ready",
+    "issue_transition_allowed",
+    "blocked_reason"
+  ],
+  "properties": {
+    "commit_created": { "type": "boolean" },
+    "merged_to_target": { "type": "boolean" },
+    "pushed_to_remote": { "type": "boolean" },
+    "completion_comment_ready": { "type": "boolean" },
+    "issue_transition_allowed": { "type": "boolean" },
+    "blocked_reason": { "type": ["string", "null"] }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cow_requirement_gate.output.schema.json",
+  "title": "CowRequirementGateOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "summary",
+    "confirmed_scope",
+    "missing_points",
+    "questions",
+    "next_action"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["approved_for_design", "needs_clarification", "needs_user_review"]
+    },
+    "summary": {"type": "string", "minLength": 1},
+    "confirmed_scope": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "missing_points": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "questions": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "next_action": {
+      "type": "string",
+      "enum": ["design", "wait_for_user"]
+    }
+  }
+}
